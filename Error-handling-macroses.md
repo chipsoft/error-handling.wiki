@@ -72,6 +72,8 @@ if (magicNumber > 100)
 ## User defined function to work with macroses
 To work with these macroses you need to define custom function `void print_error_message(const char* error_type, const char* message, const char* file_name, int line)`, `void reboot_device(void)`.
 
+### Example
+
 ```c
 void print_error_message(const char* error_type, const char* message, const char* file_name, int line)
 {
