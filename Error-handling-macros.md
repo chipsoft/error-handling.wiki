@@ -68,3 +68,27 @@ if (magicNumber > 100)
     UNIMPLEMENTED_()
 }
 ```
+
+## User defined function to work with macroses
+To work with these macroses you need to define custom function `void print_error_message(const char* error_type, const char* message, const char* file_name, int line)`, `void reboot_device(void)`.
+
+```c
+void print_error_message(const char* error_type, const char* message, const char* file_name, int line)
+{
+	/* Different actions for release and debug build */
+#ifdef _DEBUG
+	/* Show error to developer */
+	fprintf(stderr, "%s: %s (file %s, line %d)\n", error_type, message, file_name, line);
+#else
+	/* Possibly save error to eeprom/external memory */
+	printf("Save error to eeprom: %s: %s (file %s, line %d)\n", error_type, message, file_name, line);
+#endif
+}
+```
+
+```c
+void reboot_device(void)
+{
+	printf("Reboot device\n");
+}
+```
