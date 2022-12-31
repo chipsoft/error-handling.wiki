@@ -27,6 +27,7 @@ enum ErrorCode
 * Insert module functions here
 */
 
+/* Every module should undefine MODULE_ID macros to use it in another modules */
 #undef MODULE_ID
 ```
 You need to define in this template:
