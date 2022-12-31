@@ -9,7 +9,6 @@ Here is template for any C or C++ files with error handling:
 #error MODULE_ID already defined. Check MODULE_ID in other files!
 #endif
 
-#include "error_ringbuffer.h"
 #include "error_macros.h"
 #include "error_handle.h"
 
