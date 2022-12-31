@@ -35,6 +35,8 @@ You need to define in this template:
 * `enum ErrorCode`, that contain all possible error codes.
 * Define all module functions.
 
+You can find examples of modules here: [led.c](https://github.com/chipsoft/error-handling/blob/master/error-handling/led.c), [motor.c](https://github.com/chipsoft/error-handling/blob/master/error-handling/motor.c)
+
 MODULE_ID must be unique identifier to determinate, in which module error is appear. Because of this at the end of any module ww indefine `MODULE_ID`
 MODULE_ID is calculated as hash of file name.
 To approach unique value for MODULE_ID, we additionally add check condition in compile time: `#error MODULE_ID already defined. Check MODULE_ID in other files!`
