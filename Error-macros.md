@@ -3,13 +3,68 @@ Each of this macros have two version. For debug and fort release. And behavior o
 
 ## PANIC
 
-PANIC macros is using to stop program execution and in debug version and reboot device in case release version. In both cases error message is printed (crt, flash, nvram,...)
+PANIC macros is using to signaling about some critical issue (division by zero, unrecoverable error, etc). In this case program stop execution and in debug version and reboot device in case release version. In both cases error message is printed (crt, flash, nvram, etc).
 It's possible to disable printing message by undefine `config_PANIC_PRINT_MESSAGE` in file _error_macros_config.h_.
 
 ### Example:
 
-```cif (a == 0) PANIC("Division by zero");
-int b = c / a;```
+```c
+if (a == 0) PANIC("Division by zero")
+int b = c / a;
+```
+
+Macros also have version without text parameter: PANIC_().
+
+### Example:
+
+```c
+if (a) PANIC_()
+```
 
 ## TODO
+TODO macros is using to signaling about try to run code, that will plan to do. In this case program stop execution and in debug version and reboot device in case release version. In both cases error message is printed (crt, flash, nvram, etc).
+It's possible to disable printing message by undefine `config_TODO_PRINT_MESSAGE` in file _error_macros_config.h_.
 
+### Example:
+
+```c
+void calculateMagicNumbers(void)
+{
+    TODO("We need to implement this function")
+}
+```
+
+Macros also have version without text parameter: TODO_().
+
+### Example:
+
+```c
+void calculateMagicNumbers(void)
+{
+    TODO_()
+}
+```
+
+## UNIMPLEMENTED()
+TODO macros is using to signaling about try to run code, that not implemented yet and we not plan to do this. In this case program stop execution and in debug version and reboot device in case release version. In both cases error message is printed (crt, flash, nvram, etc).
+It's possible to disable printing message by undefine `config_TODO_PRINT_MESSAGE` in file _error_macros_config.h_.
+
+### Example:
+
+```c
+if (magicNumber > 100)
+{
+    UNIMPLEMENTED("We did not plan to implement this feature")
+}
+```
+
+Macros also have version without text parameter: UNIMPLEMENTED_().
+
+### Example:
+
+```c
+if (magicNumber > 100)
+{
+    UNIMPLEMENTED_()
+}
+```
