@@ -1,5 +1,6 @@
 For error handling each C/C++ file considering as a module. Each module have own error codes. This avoid additional dependencies.
 
+Here is template for any C or C++ files with error handling:
 ```c/* Define MODULE_ID_MACROS macros */
 /* Macros MODULE_ID_MACROS should not be defined! We check this condition */
 #ifndef MODULE_ID
@@ -13,7 +14,7 @@ For error handling each C/C++ file considering as a module. Each module have own
 #include "error_handle.h"
 
 /*
- * Define all error codes for LED module here
+ * Define all error codes for module here
  */
 enum ErrorCode 
 {
@@ -29,3 +30,11 @@ enum ErrorCode
 
 #undef MODULE_ID
 ```
+You need to define in this template:
+* Module name in line `#define MODULE_ID (hash_string("INSERT_FILE_NAME_HERE_WITHOUT_PATH"))` INSERT_FILE_NAME_HERE_WITHOUT_PATH should be only filename without path. For example, _led.c_, _motor.c_, etc.
+* `enum ErrorCode`, that contain all possible error codes.
+* Define all module functions.
+
+MODULE_ID must be unique identifier to determinate, in which module error is appear. Because of this at the end of any module ww indefine `MODULE_ID`
+MODULE_ID is calculated as hash of file name.
+To approach unique value for MODULE_ID, we additionally add check condition in compile time: `#error MODULE_ID already defined. Check MODULE_ID in other files!`
