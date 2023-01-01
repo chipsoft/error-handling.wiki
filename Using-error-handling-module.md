@@ -3,7 +3,7 @@ You should initialize error handling module before all of modules, by calling fu
 
 ### Example
 
-
+```c
 int main(int argc, char** argv)
 {
 	/* Error module should initialize before any of modules */
@@ -18,3 +18,4 @@ int main(int argc, char** argv)
 	errorDeinit();
 	return 0;
 }
+```
