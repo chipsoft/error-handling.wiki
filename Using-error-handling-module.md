@@ -39,3 +39,4 @@ void clearAllErrors(void)
 }
 ```
 
+## Fetching errors
