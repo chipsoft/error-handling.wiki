@@ -19,3 +19,7 @@ int main(int argc, char** argv)
 	return 0;
 }
 ```
+
+## Save / Clear error
+First of all, all modules, that use error handling mechanism should creates, from template, that describes here: 
+To save error you shoud call function _void errorAdd(uint32_t timestamp, uint32_t moduleId, uint16_t errorCode)_
