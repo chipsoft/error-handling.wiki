@@ -28,7 +28,7 @@ To save error you shoud call function _void errorAdd(uint32_t timestamp, uint32_
 ```c
 void ledSetState(bool state)
 {
-	errorAdd(0, MODULE_ID, (uint16_t)ERROR_LED_UNDEFINED_STATE);
+	errorAdd(getTimestamp(), MODULE_ID, (uint16_t)ERROR_LED_UNDEFINED_STATE);
 }
 ```
 
