@@ -23,3 +23,12 @@ int main(int argc, char** argv)
 ## Save / Clear error
 First of all, all modules, that use error handling mechanism should creates from template, that describes here: [https://github.com/chipsoft/error-handling/wiki/Structure-of-any-C-or-CPP-module](Structure-of-any-C-or-CPP-module). 
 To save error you shoud call function _void errorAdd(uint32_t timestamp, uint32_t moduleId, uint16_t errorCode)_
+
+### Example
+```c
+void ledSetState(bool state)
+{
+	errorAdd(0, MODULE_ID, (uint16_t)ERROR_LED_UNDEFINED_STATE);
+}
+```
+
