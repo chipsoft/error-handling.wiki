@@ -1,7 +1,8 @@
 For error handling each C/C++ file considering as a module. Each module have own error codes. This avoid additional dependencies.
 
 Here is template for any C or C++ files with error handling:
-```c/* Define MODULE_ID_MACROS macros */
+```c
+/* Define MODULE_ID_MACROS macros */
 /* Macros MODULE_ID_MACROS should not be defined! We check this condition */
 #ifndef MODULE_ID
 #define MODULE_ID (hash_string("INSERT_FILE_NAME_HERE_WITHOUT_PATH"))
