@@ -69,6 +69,18 @@ if (magicNumber > 100)
 }
 ```
 
+## ASSERT
+
+ASSERT macros is using to signaling about some critical issue by evaluate logic expression. If result evaluation is FALSE, than program stop execution and in debug version and reboot device in case release version. In both cases error message is printed (crt, flash, nvram, etc).
+It's possible to disable printing message by undefine `config_ASSERT_PRINT_MESSAGE` in file _error_macros_config.h_.
+
+### Example:
+
+```c
+ASSERT(a)
+int b = c / a;
+```
+
 ## User defined function to work with macroses
 To work with these macroses you need to define custom function `void print_error_message(const char* error_type, const char* message, const char* file_name, int line)`, `void reboot_device(void)`.
 
