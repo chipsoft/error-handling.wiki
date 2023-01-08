@@ -41,7 +41,7 @@ void clearAllErrors(void)
 
 ## Fetching errors
 
-This operation fetch one error from ring buffer and clear this error. After error is fetched we can send it to another device (PC, mobile phone, etc via BLE, WiFi, USB, etc). This function return pointer to ErrorDescription structure. If there are no more errors function return NULL.
+Function `ErrorDescription* errorFetch(void)` fetch one error from ring buffer and clear this error. After error is fetched we can send it to another device (PC, mobile phone, etc via BLE, WiFi, USB, etc). This function return pointer to `ErrorDescription` structure. If there are no more errors function return NULL.
 
 ### Example
 ```c
@@ -49,5 +49,20 @@ void fetchAndSend(void)
 {
 	ErrorDescription* oldestError = errorFetch();
         if (oldestError != NULL) sendDataViaBLE(oldestError);
+}
+```
+
+## Determination of the number of errors
+To know information about the number of errors currently used function `size_t errorCount(void)`
+
+### Example
+```c
+void fetchAndSendAllError(void)
+{
+        size_t errorCount = errorCount();
+        for(size_t i = 0; i < errorCount; ++i)
+        {
+            sendDataViaBLE(errorFetch());
+        }
 }
 ```
