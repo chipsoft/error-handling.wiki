@@ -1,4 +1,4 @@
-For development purpuses it's better to use macros for error handling like in Rust: `PANIC()`, `TODO()`, `UNIMPLEMENTED()`.
+For development purpuses it's better to use macros for error handling like in Rust: `PANIC()`, `TODO()`, `UNIMPLEMENTED(), ASSERT()`.
 Each of this macros have two version. For debug and fort release. And behavior of each version is different.
 
 ## PANIC
