@@ -72,7 +72,6 @@ if (magicNumber > 100)
 ## ASSERT
 
 ASSERT macros is using to signaling about some critical issue by evaluate logic expression. If result evaluation is FALSE, than program stop execution and in debug version and reboot device in case release version. In both cases error message is printed (crt, flash, nvram, etc).
-It's possible to disable printing message by undefine `config_ASSERT_PRINT_MESSAGE` in file _error_macros_config.h_.
 
 ### Example:
 
